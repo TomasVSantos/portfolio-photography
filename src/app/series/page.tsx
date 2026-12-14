@@ -1,113 +1,35 @@
-import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-
-import { Container } from "@/components/layout/container";
-import { PageShell } from "@/components/layout/page-shell";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { getPhotoImage } from "@/lib/images";
-import { getAllSeries, getSeriesDateRange } from "@/lib/photos";
-import {
-  createPageMetadata,
-  getPhotoMetadataImage,
-  getSeriesDescription,
-} from "@/lib/seo";
-
-const allSeries = getAllSeries();
-const seriesCover = allSeries[0]
-  ? getPhotoMetadataImage(getPhotoImage(allSeries[0].coverPhoto))
-  : undefined;
-
-export const metadata: Metadata = createPageMetadata({
+import { getAllSeries } from "@/lib/photos";
+import { Picture, print } from "../prints";
+export const metadata = {
   title: "Series",
-  description:
-    "Photographic series by Tomás Santos, ordered from the most recent work to the earliest.",
-  pathname: "/series",
-  image: seriesCover,
-});
-
-function formatSeriesDate(date: string) {
-  return new Intl.DateTimeFormat("en-GB", {
-    month: "short",
-    year: "numeric",
-  }).format(new Date(`${date}T12:00:00`));
-}
-
-function formatSeriesDateRange(series: (typeof allSeries)[number]) {
-  const { start, end } = getSeriesDateRange(series);
-  if (!start) return "";
-  if (start === end) return formatSeriesDate(start);
-  return `${formatSeriesDate(start)} – ${formatSeriesDate(end)}`;
-}
-
-export default function SeriesIndexPage() {
-  const series = getAllSeries();
-
+  alternates: { canonical: "/series/" },
+};
+export default function Page() {
   return (
-    <PageShell>
-      <main>
-        <Container>
-          <header className="max-w-3xl pt-20 pb-12 sm:pt-28 sm:pb-12 lg:pt-36 lg:pb-12">
-            <SectionHeading>Series</SectionHeading>
-            <p className="text-muted-foreground mt-7 max-w-lg text-base leading-7">
-              The work, one series at a time.
-            </p>
-          </header>
-
-          <section className="pb-24 lg:pb-36">
-            <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:gap-x-10 lg:gap-y-24">
-              {series.map((item) => {
-                const image = getPhotoImage(item.coverPhoto);
-
-                return (
-                  <article key={item.slug} className="group">
-                    <Link
-                      href={`/series/${item.slug}`}
-                      className="bg-muted block overflow-hidden"
-                    >
-                      <div className="relative aspect-[4/3] overflow-hidden">
-                        <Image
-                          src={image.src}
-                          alt={image.alt}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 50vw"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-                          placeholder="blur"
-                          blurDataURL={image.blurDataURL}
-                        />
-                      </div>
-                    </Link>
-                    <div className="mt-5 flex items-start justify-between gap-6">
-                      <div>
-                        <p className="text-muted-foreground text-[0.62rem] tracking-[0.16em] uppercase">
-                          {formatSeriesDateRange(item)} · {item.photos.length}
-                        </p>
-                        <h2 className="mt-3 font-serif text-3xl tracking-[-0.035em]">
-                          <Link
-                            href={`/series/${item.slug}`}
-                            className="hover:opacity-60"
-                          >
-                            {item.name}
-                          </Link>
-                        </h2>
-                        <p className="text-muted-foreground mt-3 max-w-md text-sm leading-6">
-                          {getSeriesDescription(item)}
-                        </p>
-                      </div>
-                      <Link
-                        href={`/series/${item.slug}`}
-                        className="text-muted-foreground hover:text-foreground shrink-0 pt-1 text-[0.62rem] tracking-[0.16em] uppercase transition-colors"
-                      >
-                        Enter
-                      </Link>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
-        </Container>
-      </main>
-    </PageShell>
+    <section className="archive">
+      <h1>Series</h1>
+      <div className="switch">
+        <Link href="/gallery">← All photographs</Link>
+        <span>By series</span>
+      </div>
+      <div className="covers">
+        {getAllSeries()
+          .sort(
+            (a, b) => Number(b.slug === "jamor") - Number(a.slug === "jamor"),
+          )
+          .map((a) => (
+            <Link key={a.slug} href={"/series/" + a.slug}>
+              <div>
+                <Picture p={print(a.coverPhoto)} />
+              </div>
+              <h2>
+                {a.name} <small>{a.photos.length}</small>
+              </h2>
+              <p>{a.description}</p>
+            </Link>
+          ))}
+      </div>
+    </section>
   );
 }

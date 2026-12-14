@@ -16,6 +16,9 @@ import {
   writeManifestAtomic,
 } from "../scripts/image-pipeline/core.mjs";
 
+// Release fixture handles before rewriting the source on Windows.
+if (process.platform === "win32") sharp.cache(false);
+
 const temporaryDirectories: string[] = [];
 
 function exifFixture(captureDate: string) {

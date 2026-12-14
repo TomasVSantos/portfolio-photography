@@ -18,6 +18,8 @@
     "photo:new": "node scripts/create-photo.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@radix-ui/react-dialog": "latest",
     "@radix-ui/react-slot": "latest",
     "class-variance-authority": "latest",

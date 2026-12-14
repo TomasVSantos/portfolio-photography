@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/gallery",
     "/series",
     "/about",
+    "/engineering",
     "/gear",
     "/contact",
   ].map((route) => ({ url: getCanonicalUrl(route) }));

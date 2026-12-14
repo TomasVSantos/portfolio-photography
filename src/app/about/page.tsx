@@ -1,74 +1,39 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-
-import { Container } from "@/components/layout/container";
-import { PageShell } from "@/components/layout/page-shell";
-import { Reveal } from "@/components/motion/reveal";
-import { getPhotoImage } from "@/lib/images";
-import { getPhoto } from "@/lib/photos";
-import { createPageMetadata, getPhotoMetadataImage } from "@/lib/seo";
-
-const aboutPhoto = getPhoto("culatra-farol")!;
-
-export const metadata: Metadata = createPageMetadata({
-  title: "About",
-  description:
-    "About Tomás Santos and his developing interest in everyday life, travel, and live music photography.",
-  pathname: "/about",
-  image: getPhotoMetadataImage(getPhotoImage(aboutPhoto)),
-});
-
-export default function AboutPage() {
-  const image = getPhotoImage(aboutPhoto);
-
+import Link from "next/link";
+import { siteConfig as s } from "@/config/site";
+export const metadata = {
+  title: "About me",
+  alternates: { canonical: "/about/" },
+};
+export default function Page() {
   return (
-    <PageShell>
-      <main>
-        <Container className="py-20 sm:py-28 lg:py-36">
-          <div className="grid items-start gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-            <Reveal>
-              <h1 className="font-serif text-5xl leading-[0.95] tracking-[-0.045em] sm:text-7xl">
-                Looking is a way of slowing down.
-              </h1>
-              <div className="text-muted-foreground mt-10 max-w-lg space-y-6 text-lg leading-8">
-                <p>
-                  I’m Tomás, a Software Engineer from Portugal and a hobby
-                  photographer still developing my eye.
-                </p>
-                <p>
-                  I started taking photography more seriously as a way to keep a
-                  record of places I visited and details I would otherwise
-                  forget. It became a reason to slow down, look longer, and pay
-                  closer attention to ordinary life.
-                </p>
-                <p>
-                  Music has been part of my life for much longer than
-                  photography, so the camera is beginning to follow me towards
-                  concerts too. The performers, the rooms, and the energy around
-                  a stage. This collection leaves room for both the quiet walks
-                  and the louder nights.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="bg-muted relative aspect-[4/5] overflow-hidden">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-cover"
-                  placeholder="blur"
-                  blurDataURL={image.blurDataURL}
-                />
-              </div>
-              <p className="text-muted-foreground mt-3 text-[0.62rem] tracking-[0.16em] uppercase">
-                Culatra, Portugal · 2026
-              </p>
-            </Reveal>
-          </div>
-        </Container>
-      </main>
-    </PageShell>
+    <section className="note">
+      <h1>About me</h1>
+      <p>I’m Tomás Santos, a software engineer from Torres Vedras, Portugal.</p>
+      <p>
+        I started taking photos to remember the small details of places I’d
+        been. I’m still finding my way with a camera. Sometimes I know exactly
+        what I’m looking for. In London it was{" "}
+        <Link href="/photos/berwick-street">Berwick Street</Link>, the street on
+        the cover of Oasis’s <em>(What’s the Story) Morning Glory?</em>
+      </p>
+      <p>
+        I went to London largely to see{" "}
+        <Link href="/photos/under-the-lights">Masayoshi Takanaka</Link>. I play
+        guitar myself, and I’ve started taking my camera to{" "}
+        <Link href="/series/rock-in-rio-lisboa">concerts</Link>.
+      </p>
+      <p>
+        When Torreense won their first Portuguese Cup, I photographed the
+        celebrations in{" "}
+        <Link href="/photos/jamor-victory-in-torres-vedras">
+          the streets of Torres Vedras
+        </Link>
+        .
+      </p>
+      <div className="links">
+        <Link href="/engineering">Engineering →</Link>
+        <a href={"mailto:" + s.email}>{s.email}</a>
+      </div>
+    </section>
   );
 }
