@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { slugify } from "@/lib/slugs";
 import { Picture, type print } from "./prints";
 type Print = ReturnType<typeof print>;
@@ -155,7 +155,13 @@ export function Resolution({
               <img src={f.src} alt={alt} />
             </div>
             <a href={f.src} target="_blank" rel="noreferrer">
-              {f.width} px · {Math.round(f.bytes / 1000)} KB ↗
+              {f.width} px · {Math.round(f.bytes / 1000)} KB{" "}
+              <ArrowUpRight
+                aria-hidden="true"
+                size="1em"
+                strokeWidth={1.7}
+                style={{ verticalAlign: "-0.15em" }}
+              />
             </a>
           </div>
         ))}

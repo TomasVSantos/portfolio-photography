@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Clock, Nav } from "./interactive";
 import { siteConfig as s } from "@/config/site";
@@ -30,7 +31,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ["Instagram", s.instagram],
             ].map(([label, url]) => (
               <a href={url} key={label}>
-                {label} ↗
+                {label}{" "}
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size="1em"
+                  strokeWidth={1.7}
+                  style={{ verticalAlign: "-0.15em" }}
+                />
               </a>
             ))}
           </div>

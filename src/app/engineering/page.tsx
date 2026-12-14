@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { print } from "../prints";
 import Link from "next/link";
 import { getPhoto } from "@/lib/photos";
@@ -57,7 +58,13 @@ export default function Page() {
         are still there, the build can reuse them.
       </p>
       <a className="ink" href={s.github}>
-        My GitHub ↗
+        My GitHub{" "}
+        <ArrowUpRight
+          aria-hidden="true"
+          size="1em"
+          strokeWidth={1.7}
+          style={{ verticalAlign: "-0.15em" }}
+        />
       </a>
     </section>
   );
